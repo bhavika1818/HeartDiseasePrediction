@@ -1,0 +1,101 @@
+[
+  {
+    "Model": "Optimized L1-Logistic Regression",
+    "CV Accuracy": "0.8380 \u00b1 0.0251",
+    "CV ROC-AUC": "0.9144 \u00b1 0.0211",
+    "Test Accuracy": 0.8524590163934426,
+    "Test Precision": 0.8518518518518519,
+    "Test Recall": 0.8214285714285714,
+    "Test F1-Score": 0.8363636363636363,
+    "Test ROC-AUC": 0.8961038961038961,
+    "Brier Loss": 0.13433905014669703
+  },
+  {
+    "Model": "Tuned L2-Logistic Regression",
+    "CV Accuracy": "0.8546 \u00b1 0.0441",
+    "CV ROC-AUC": "0.9140 \u00b1 0.0299",
+    "Test Accuracy": 0.8360655737704918,
+    "Test Precision": 0.8461538461538461,
+    "Test Recall": 0.7857142857142857,
+    "Test F1-Score": 0.8148148148148148,
+    "Test ROC-AUC": 0.9166666666666666,
+    "Brier Loss": 0.12037657629176249
+  },
+  {
+    "Model": "Tuned Support Vector Machine (RBF)",
+    "CV Accuracy": "0.7966 \u00b1 0.0448",
+    "CV ROC-AUC": "0.8839 \u00b1 0.0381",
+    "Test Accuracy": 0.8360655737704918,
+    "Test Precision": 0.8461538461538461,
+    "Test Recall": 0.7857142857142857,
+    "Test F1-Score": 0.8148148148148148,
+    "Test ROC-AUC": 0.8917748917748918,
+    "Brier Loss": 0.13035914487177752
+  },
+  {
+    "Model": "Tuned Gradient Boosting",
+    "CV Accuracy": "0.8091 \u00b1 0.0360",
+    "CV ROC-AUC": "0.9033 \u00b1 0.0203",
+    "Test Accuracy": 0.819672131147541,
+    "Test Precision": 0.8148148148148148,
+    "Test Recall": 0.7857142857142857,
+    "Test F1-Score": 0.8,
+    "Test ROC-AUC": 0.8744588744588745,
+    "Brier Loss": 0.1422704531818573
+  },
+  {
+    "Model": "Tuned Extra Trees",
+    "CV Accuracy": "0.8463 \u00b1 0.0256",
+    "CV ROC-AUC": "0.9140 \u00b1 0.0219",
+    "Test Accuracy": 0.8032786885245902,
+    "Test Precision": 0.7857142857142857,
+    "Test Recall": 0.7857142857142857,
+    "Test F1-Score": 0.7857142857142857,
+    "Test ROC-AUC": 0.895021645021645,
+    "Brier Loss": 0.13229403765547254
+  },
+  {
+    "Model": "HistGradientBoosting",
+    "CV Accuracy": "0.8297 \u00b1 0.0365",
+    "CV ROC-AUC": "0.9044 \u00b1 0.0164",
+    "Test Accuracy": 0.8032786885245902,
+    "Test Precision": 0.7857142857142857,
+    "Test Recall": 0.7857142857142857,
+    "Test F1-Score": 0.7857142857142857,
+    "Test ROC-AUC": 0.8885281385281386,
+    "Brier Loss": 0.13672660348989205
+  },
+  {
+    "Model": "Tuned Random Forest",
+    "CV Accuracy": "0.8255 \u00b1 0.0435",
+    "CV ROC-AUC": "0.9036 \u00b1 0.0264",
+    "Test Accuracy": 0.7868852459016393,
+    "Test Precision": 0.8,
+    "Test Recall": 0.7142857142857143,
+    "Test F1-Score": 0.7547169811320755,
+    "Test ROC-AUC": 0.8885281385281385,
+    "Brier Loss": 0.1382604633231728
+  },
+  {
+    "Model": "K-Nearest Neighbors (k=9)",
+    "CV Accuracy": "0.7844 \u00b1 0.0593",
+    "CV ROC-AUC": "0.8582 \u00b1 0.0511",
+    "Test Accuracy": 0.7704918032786885,
+    "Test Precision": 0.7916666666666666,
+    "Test Recall": 0.6785714285714286,
+    "Test F1-Score": 0.7307692307692307,
+    "Test ROC-AUC": 0.8560606060606061,
+    "Brier Loss": 0.15601734311175383
+  },
+  {
+    "Model": "Decision Tree (Unpruned Baseline)",
+    "CV Accuracy": "0.7798 \u00b1 0.0634",
+    "CV ROC-AUC": "0.7784 \u00b1 0.0604",
+    "Test Accuracy": 0.6721311475409836,
+    "Test Precision": 0.6428571428571429,
+    "Test Recall": 0.6428571428571429,
+    "Test F1-Score": 0.6428571428571429,
+    "Test ROC-AUC": 0.6699134199134199,
+    "Brier Loss": 0.32786885245901637
+  }
+]
