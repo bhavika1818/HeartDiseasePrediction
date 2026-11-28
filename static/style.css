@@ -1,1 +1,156 @@
-:root{--ink:#18201e;--muted:#65716d;--paper:#f4f1e9;--card:#fffdf8;--mint:#c9e6d5;--green:#2b6755;--coral:#c96b56}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 5%,#d7e8d8 0,transparent 30%),var(--paper);color:var(--ink);font:15px/1.5 Inter,Segoe UI,sans-serif}.shell{max-width:1120px;margin:auto;padding:54px 24px}.hero{max-width:670px;margin-bottom:34px}.eyebrow{letter-spacing:.16em;font-size:11px;font-weight:800;color:var(--green)}h1{font:clamp(42px,6vw,76px)/.98 Georgia,serif;margin:14px 0}h1 em{color:var(--green)}.hero p{color:var(--muted);font-size:17px;max-width:560px}.card{display:grid;grid-template-columns:1.45fr .8fr;gap:28px;background:var(--card);border:1px solid #e7e2d8;border-radius:26px;padding:34px;box-shadow:0 20px 60px #39524716}.section-title{display:flex;gap:12px;align-items:center;margin:4px 0 18px;border-top:1px solid #e8e5dd;padding-top:20px}.section-title:first-child{border:0;padding-top:0}.section-title span{color:var(--coral);font-weight:800}.section-title h2{font:24px Georgia,serif;margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px}label{font-weight:700;font-size:13px}input,select{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #d9ded8;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}input:focus,select:focus{outline:3px solid #c9e6d588;border-color:var(--green)}button{width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:16px;font-weight:800;font-size:16px;cursor:pointer}button span{float:right;font-size:22px;line-height:16px}.fine-print{color:var(--muted);font-size:12px;text-align:center}.result{min-height:360px;border-radius:20px;padding:34px;background:var(--mint);display:flex;flex-direction:column;justify-content:center}.result h2{font:34px/1.05 Georgia,serif;margin:10px 0}.result p{color:#426157}.result-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff8;color:var(--green);font-size:25px;font-weight:800}.score{font:700 58px Georgia,serif;margin:10px 0;color:var(--green)}.result.high{background:#f8ddd3}.result.high .result-icon{color:var(--coral)}.result.high .score{color:var(--coral)}.result.error{background:#f4e4b9}.loading{opacity:.8}@media(max-width:800px){.card{grid-template-columns:1fr;padding:22px}.result{min-height:250px}.shell{padding:30px 16px}}@media(max-width:500px){.grid{grid-template-columns:1fr}h1{font-size:48px}}
+/* ==========================================================================
+   PulseCheck AI - Healthcare Technology Styling & Clinical Telemetry
+   Modern, Accessible, High-Contrast Healthcare Interface
+   ========================================================================== */
+
+/* Glassmorphism & Surface Tokens */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(10, 15, 29, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+/* Natural Physiological Heartbeat Animation */
+@keyframes naturalHeartbeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.05); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.035); }
+  70% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+.animate-natural-heartbeat {
+  animation: naturalHeartbeat var(--heartbeat-speed, 1.35s) ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Exertional Tachycardia Heartbeat Animation */
+.animate-tachycardia {
+  animation: naturalHeartbeat 0.65s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ECG Waveform Animation */
+@keyframes ecgMove {
+  0% { stroke-dashoffset: 400; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-ecg {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: ecgMove var(--ecg-speed, 2.4s) linear infinite;
+}
+
+/* Reveal-on-Scroll Animation */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Step Panel Fade & Slide */
+.step-panel-enter {
+  animation: stepFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Scrollbar for Clinical High-Density Tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050811;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0d9488;
+}
+
+/* Smooth Focus Rings for Accessibility */
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Support for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-natural-heartbeat,
+  .animate-tachycardia,
+  .animate-ecg,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Print Stylesheet for Official Diagnostic Summary */
+@media print {
+  header, footer, nav, button, .presets-bar, #btn-prev-step, #btn-next-step, .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .rounded-3xl, .rounded-2xl {
+    border: 1px solid #ccc !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  h1, h2, h3, p, span, strong, td, th {
+    color: black !important;
+  }
+
+  #result-hero-card {
+    border: 2px solid #000 !important;
+    page-break-inside: avoid;
+  }
+}
