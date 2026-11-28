@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Cleveland Cohort Analytics · PulseCheck AI{% endblock %}
+
+{% block content %}
+<div class="py-12 lg:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    
+    <!-- Page Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-300 text-xs font-mono uppercase tracking-wider">
+        Population Analytics & Clinical Exploration
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Cleveland Cohort Insights</h1>
+      <p class="text-slate-400 text-base leading-relaxed">
+        Exploratory demographic and hemodynamic analysis across the 302 unique patients in the benchmark Cleveland Foundation repository.
+      </p>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- Sex Disparity Chart -->
+      <div class="rounded-3xl bg-navy-900/90 border border-slate-800 p-6 sm:p-8 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-lg font-bold text-white">Biological Sex vs. Disease Prevalence</h3>
+          <span class="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs font-mono">Epidemiology</span>
+        </div>
+        <p class="text-xs text-slate-400">Diagnosis prevalence stratified by biological sex:</p>
+        <div class="h-64 sm:h-72 relative">
+          <canvas id="sexChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Max HR vs ST Depression Scatter Chart -->
+      <div class="rounded-3xl bg-navy-900/90 border border-slate-800 p-6 sm:p-8 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-lg font-bold text-white">Peak HR vs. Ischemic ST Depression</h3>
+          <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-mono">Stress Hemodynamics</span>
+        </div>
+        <p class="text-xs text-slate-400">Exertional heart rate capacity (bpm) plotted against subendocardial ST depression (mm):</p>
+        <div class="h-64 sm:h-72 relative">
+          <canvas id="scatterChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Filterable Data Table -->
+    <div class="rounded-3xl bg-navy-900/90 border border-slate-800 p-6 sm:p-10 shadow-2xl space-y-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Patient Record Explorer</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Live client-side search and filtering across the benchmark patient cohort:</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <input type="text" id="table-search" placeholder="Search age, sex, BP…" 
+            class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-teal-500 w-full sm:w-48 font-mono">
+          <select id="filter-disease" 
+            class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs focus:outline-none focus:border-teal-500 w-full sm:w-auto font-mono">
+            <option value="all">All Patients</option>
+            <option value="1">Disease Confirmed (y=1)</option>
+            <option value="0">Healthy / Normal (y=0)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs text-slate-300 border-collapse" id="patients-table">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 font-mono text-[11px] uppercase tracking-wider bg-slate-950/60">
+              <th class="py-3 px-3">ID</th>
+              <th class="py-3 px-3">Age</th>
+              <th class="py-3 px-3">Sex</th>
+              <th class="py-3 px-3">Chest Pain</th>
+              <th class="py-3 px-3">Rest BP</th>
+              <th class="py-3 px-3">Cholesterol</th>
+              <th class="py-3 px-3">Max HR</th>
+              <th class="py-3 px-3">ST Dep.</th>
+              <th class="py-3 px-3">Vessels</th>
+              <th class="py-3 px-3">Thal</th>
+              <th class="py-3 px-3">Diagnosis</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-slate-800 font-mono text-xs">
+            <tr>
+              <td colspan="11" class="py-8 text-center text-slate-500">Loading patient records…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  let allRecords = [];
+
+  // Load Sex Breakdown Chart
+  try {
+    const res = await fetch("/api/cohort-stats");
+    const data = await res.json();
+    if (data.ok) {
+      new Chart(document.getElementById("sexChart"), {
+        type: "bar",
+        data: {
+          labels: data.sex_split.labels,
+          datasets: [
+            {
+              label: "Healthy / No Disease",
+              data: data.sex_split.healthy,
+              backgroundColor: "#0d9488",
+              borderRadius: 6
+            },
+            {
+              label: "Heart Disease Present",
+              data: data.sex_split.disease,
+              backgroundColor: "#ef4444",
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: "#cbd5e1", font: { family: 'Plus Jakarta Sans', size: 11 } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: "#94a3b8" } },
+            y: { beginAtZero: true, grid: { color: "#1e293b" }, ticks: { color: "#94a3b8" } }
+          }
+        }
+      });
+    }
+  } catch (err) {
+    console.error("Failed to load sex chart:", err);
+  }
+
+  // Load Patients Table & Scatter Chart
+  try {
+    const res = await fetch("/api/patients");
+    const data = await res.json();
+    if (data.ok && data.records) {
+      allRecords = data.records;
+      renderTable(allRecords);
+
+      const healthyPoints = allRecords.filter(r => r.disease === 0).map(r => ({ x: r.thalach, y: r.oldpeak }));
+      const diseasePoints = allRecords.filter(r => r.disease === 1).map(r => ({ x: r.thalach, y: r.oldpeak }));
+
+      new Chart(document.getElementById("scatterChart"), {
+        type: "scatter",
+        data: {
+          datasets: [
+            {
+              label: "Healthy Cohort (y=0)",
+              data: healthyPoints,
+              backgroundColor: "rgba(13, 148, 136, 0.8)",
+              pointRadius: 5
+            },
+            {
+              label: "Stenosis Confirmed (y=1)",
+              data: diseasePoints,
+              backgroundColor: "rgba(239, 68, 68, 0.8)",
+              pointRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: "#cbd5e1", font: { family: 'Plus Jakarta Sans', size: 11 } } }
+          },
+          scales: {
+            x: { title: { display: true, text: "Peak Heart Rate (BPM)", color: "#94a3b8" }, grid: { color: "#1e293b" }, ticks: { color: "#94a3b8" } },
+            y: { title: { display: true, text: "ST Depression (mm)", color: "#94a3b8" }, beginAtZero: true, grid: { color: "#1e293b" }, ticks: { color: "#94a3b8" } }
+          }
+        }
+      });
+    }
+  } catch (err) {
+    console.error("Failed to load patient records:", err);
+  }
+
+  // Search & Filter Listeners
+  const searchInput = document.getElementById("table-search");
+  const filterSelect = document.getElementById("filter-disease");
+
+  function applyFilters() {
+    const q = searchInput.value.toLowerCase();
+    const diseaseFilter = filterSelect.value;
+
+    const filtered = allRecords.filter(r => {
+      const matchText = `${r.age} ${r.sex === 1 ? 'male' : 'female'} ${r.trestbps} ${r.chol}`.toLowerCase().includes(q);
+      const matchDisease = diseaseFilter === "all" || r.disease.toString() === diseaseFilter;
+      return matchText && matchDisease;
+    });
+    renderTable(filtered);
+  }
+
+  searchInput.addEventListener("input", applyFilters);
+  filterSelect.addEventListener("change", applyFilters);
+
+  function renderTable(records) {
+    const tbody = document.getElementById("table-body");
+    if (!records.length) {
+      tbody.innerHTML = `<tr><td colspan="11" class="py-6 text-center text-slate-500">No matching clinical records found.</td></tr>`;
+      return;
+    }
+
+    const cpNames = ["Asymptomatic", "Atypical", "Non-Anginal", "Typical"];
+    tbody.innerHTML = records.map((r, i) => `
+      <tr class="hover:bg-slate-850/50">
+        <td class="py-2.5 px-3 font-bold text-slate-400">#${i + 1}</td>
+        <td class="py-2.5 px-3 text-white">${r.age}</td>
+        <td class="py-2.5 px-3">${r.sex === 1 ? 'Male' : 'Female'}</td>
+        <td class="py-2.5 px-3">${cpNames[r.cp] || r.cp}</td>
+        <td class="py-2.5 px-3">${r.trestbps} mm Hg</td>
+        <td class="py-2.5 px-3">${r.chol} mg/dL</td>
+        <td class="py-2.5 px-3">${r.thalach} BPM</td>
+        <td class="py-2.5 px-3">${r.oldpeak.toFixed(1)} mm</td>
+        <td class="py-2.5 px-3">${r.ca}</td>
+        <td class="py-2.5 px-3">${r.thal}</td>
+        <td class="py-2.5 px-3">
+          <span class="px-2 py-0.5 rounded text-[10px] uppercase font-bold ${r.disease === 1 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'}">
+            ${r.disease === 1 ? 'Stenosis (y=1)' : 'Normal (y=0)'}
+          </span>
+        </td>
+      </tr>
+    `).join("");
+  }
+});
+</script>
+{% endblock %}

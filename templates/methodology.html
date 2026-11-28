@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Methodology & Documentation · PulseCheck AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="eyebrow">CLINICAL DOCUMENTATION & ARCHITECTURE</div>
+  <h1 class="page-title">Methodology & Feature Glossary</h1>
+  <p class="page-desc">Data provenance, mathematical transformations, variable reference ranges, and ethical artificial intelligence guidelines.</p>
+</div>
+
+<!-- Dataset Provenance -->
+<section class="card" style="margin-bottom: 2rem;">
+  <div class="card-title">Dataset Provenance & Ground Truth Definition</div>
+  <div style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.5rem;">
+    <p style="margin-bottom: 0.75rem;">
+      PulseCheck AI is trained on the benchmark <strong>Cleveland Heart Disease Database</strong>, originally collected at the Cleveland Clinic Foundation by Dr. Robert Detrano, M.D., Ph.D.
+    </p>
+    <p style="margin-bottom: 0.75rem;">
+      <strong>Angiographic Ground Truth:</strong> In cardiac catheterization, coronary artery disease (CAD) is clinically defined as $\ge 50\%$ diameter narrowing in at least one major epicardial coronary vessel (left anterior descending, circumflex, or right coronary artery). In this system:
+    </p>
+    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+      <div style="flex: 1; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 1rem; border-radius: var(--radius-sm);">
+        <strong style="color: #059669;">Class 0 — Healthy / Absence:</strong>
+        <p style="font-size: 0.85rem; color: #065f46; margin-top: 0.25rem;">No hemodynamically significant stenosis detected ($< 50\%$ narrowing across all major vessels).</p>
+      </div>
+      <div style="flex: 1; background: #fef2f2; border: 1px solid #fecaca; padding: 1rem; border-radius: var(--radius-sm);">
+        <strong style="color: #dc2626;">Class 1 — Disease Present:</strong>
+        <p style="font-size: 0.85rem; color: #991b1b; margin-top: 0.25rem;">Obstructive coronary artery disease confirmed by angiography ($\ge 50\%$ vessel diameter narrowing).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature Glossary Table -->
+<section class="card" style="margin-bottom: 2rem;">
+  <div class="card-title" style="margin-bottom: 1rem;">Clinical Variables & Reference Ranges</div>
+  
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>Clinical Name</th>
+          <th>Type</th>
+          <th>Unit / Coding</th>
+          <th>Normal / Reference Range</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>age</code></td>
+          <td>Patient Age</td>
+          <td>Continuous</td>
+          <td>Years</td>
+          <td>General adult population</td>
+        </tr>
+        <tr>
+          <td><code>sex</code></td>
+          <td>Biological Sex</td>
+          <td>Binary</td>
+          <td>1 = Male; 0 = Female</td>
+          <td>Clinical demographic baseline</td>
+        </tr>
+        <tr>
+          <td><code>cp</code></td>
+          <td>Chest Pain Type</td>
+          <td>Categorical</td>
+          <td>0: Asymptomatic<br>1: Atypical Angina<br>2: Non-Anginal<br>3: Typical Angina</td>
+          <td>Absence of typical anginal discomfort</td>
+        </tr>
+        <tr>
+          <td><code>trestbps</code></td>
+          <td>Resting Blood Pressure</td>
+          <td>Continuous</td>
+          <td>mm Hg</td>
+          <td>Normal: &lt; 120 mm Hg<br>Hypertension: &ge; 140 mm Hg</td>
+        </tr>
+        <tr>
+          <td><code>chol</code></td>
+          <td>Serum Cholesterol</td>
+          <td>Continuous</td>
+          <td>mg/dL</td>
+          <td>Desirable: &lt; 200 mg/dL<br>High: &ge; 240 mg/dL</td>
+        </tr>
+        <tr>
+          <td><code>fbs</code></td>
+          <td>Fasting Blood Sugar</td>
+          <td>Binary</td>
+          <td>1: &gt; 120 mg/dL; 0: &le; 120 mg/dL</td>
+          <td>Normal fasting glucose: 70–99 mg/dL</td>
+        </tr>
+        <tr>
+          <td><code>restecg</code></td>
+          <td>Resting ECG</td>
+          <td>Categorical</td>
+          <td>0: Normal<br>1: ST-T wave abnormality<br>2: Left ventricular hypertrophy</td>
+          <td>Normal baseline electrical conduction</td>
+        </tr>
+        <tr>
+          <td><code>thalach</code></td>
+          <td>Maximum Heart Rate</td>
+          <td>Continuous</td>
+          <td>Beats per minute (bpm)</td>
+          <td>Target: ~$(220 - \text{age})\text{ bpm}$</td>
+        </tr>
+        <tr>
+          <td><code>exang</code></td>
+          <td>Exercise-Induced Angina</td>
+          <td>Binary</td>
+          <td>1: Yes; 0: No</td>
+          <td>Negative (No exertional chest pain)</td>
+        </tr>
+        <tr>
+          <td><code>oldpeak</code></td>
+          <td>ST Depression</td>
+          <td>Continuous</td>
+          <td>Millimeters (mm)</td>
+          <td>Normal: 0.0 mm (No ST depression)</td>
+        </tr>
+        <tr>
+          <td><code>slope</code></td>
+          <td>Peak ST Segment Slope</td>
+          <td>Categorical</td>
+          <td>2: Upsloping<br>1: Flat<br>0: Downsloping</td>
+          <td>Upsloping during exercise exertion</td>
+        </tr>
+        <tr>
+          <td><code>ca</code></td>
+          <td>Fluoroscopy Major Vessels</td>
+          <td>Discrete</td>
+          <td>0 – 3 vessels colored</td>
+          <td>0 vessels (No calcified coronary arteries)</td>
+        </tr>
+        <tr>
+          <td><code>thal</code></td>
+          <td>Thallium Stress Test</td>
+          <td>Categorical</td>
+          <td>2: Normal<br>1: Fixed defect<br>3: Reversible defect<br>0: Unknown</td>
+          <td>Normal homogeneous myocardial perfusion</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Ethical Statement & Disclaimers -->
+<section class="card">
+  <div class="card-title">Ethical AI & Clinical Governance</div>
+  <div style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+    <p>
+      Machine learning models in clinical cardiology are intended to assist—never replace—qualified medical professionals. The predictions generated by PulseCheck AI represent statistical correlations based on retrospective cohort records.
+    </p>
+    <p>
+      <strong>Data Privacy:</strong> All patient data entered into the screening tool is evaluated transiently in memory. No protected health information (PHI) or identifiable credentials are saved to permanent disk storage or shared with third-party networks.
+    </p>
+  </div>
+</section>
+{% endblock %}

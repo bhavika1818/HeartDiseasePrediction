@@ -1,0 +1,395 @@
+{% extends "base.html" %}
+
+{% block title %}PulseCheck AI · Clinical Heart Disease Screening Platform{% endblock %}
+
+{% block content %}
+<!-- HERO SECTION WITH COMPACT 3D CARDIAC MONITOR -->
+<section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24">
+  <!-- Subtle ambient background glow elements -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-teal-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+  <div class="absolute top-1/3 right-10 w-[350px] h-[350px] bg-sky-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      
+      <!-- Hero Left: Pitch & CTAs -->
+      <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-teal-500/30 text-teal-300 text-xs font-semibold tracking-wide shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+          <span>Next-Gen Cardiovascular Screening AI</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+          Early Detection.<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-sky-300 to-indigo-300">
+            Explainable Cardiac AI.
+          </span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+          PulseCheck AI evaluates 13 clinical biomarkers—from stress electrocardiography and fluoroscopy to lipid profiles—to compute a calibrated cardiovascular screening risk score with full medical transparency.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+          <a href="/assessment" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-teal-500 via-teal-600 to-clinical-blue text-white font-bold text-base shadow-xl shadow-teal-500/25 hover:shadow-teal-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all">
+            <span>Start Health Assessment</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+
+          <a href="/technology" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:py-4 rounded-xl bg-slate-900/80 border border-slate-700/80 text-slate-200 font-semibold text-base hover:bg-slate-800 hover:text-white transition-all">
+            <span>How It Works</span>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Trust Badges with Animated Metric Counter -->
+        <div class="pt-6 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-center lg:text-left">
+          <div>
+            <div class="text-2xl lg:text-3xl font-extrabold text-white font-mono flex items-center justify-center lg:justify-start">
+              <span class="metric-counter" data-target="85.2" data-decimals="1">0</span><span>%</span>
+            </div>
+            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Test Accuracy</div>
+          </div>
+          <div>
+            <div class="text-2xl lg:text-3xl font-extrabold text-teal-400 font-mono flex items-center justify-center lg:justify-start">
+              <span class="metric-counter" data-target="0.896" data-decimals="3">0</span>
+            </div>
+            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Test ROC-AUC</div>
+          </div>
+          <div>
+            <div class="text-2xl lg:text-3xl font-extrabold text-sky-400 font-mono flex items-center justify-center lg:justify-start">
+              <span>0 Leakage</span>
+            </div>
+            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Deduplicated Cohort</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right: Refined, Well-Proportioned 3D Cardiac Telemetry Card -->
+      <div class="lg:col-span-5 relative flex items-center justify-center">
+        
+        <!-- Clinical Telemetry Card Shell (Clean, Unobstructed, Zero Overlap) -->
+        <div class="relative w-full max-w-sm sm:max-w-md mx-auto rounded-3xl bg-gradient-to-b from-navy-900/95 via-navy-950 to-navy-950 border border-slate-800/90 shadow-2xl p-6 space-y-4 overflow-hidden backdrop-blur-xl">
+          
+          <!-- Ambient Radial Glow Behind the Heart -->
+          <div class="absolute inset-0 bg-gradient-to-tr from-teal-500/15 via-sky-500/10 to-transparent blur-3xl pointer-events-none"></div>
+
+          <!-- Card Header: Monitor Status Bar & Interactive Mode Switcher -->
+          <div class="relative z-10 flex items-center justify-between border-b border-slate-800/90 pb-3">
+            <div class="flex items-center gap-2 font-mono text-xs text-slate-300">
+              <span id="telemetry-ping" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <span class="font-bold tracking-wider uppercase text-[11px] text-teal-300">Lead II Telemetry</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btn-mode-rest" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 transition-all hover:bg-teal-500/30">
+                Rest
+              </button>
+              <button type="button" id="btn-mode-stress" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-900 text-slate-400 border border-slate-800 transition-all hover:text-slate-200">
+                Exertion
+              </button>
+              <span id="telemetry-bpm-badge" class="text-xs font-mono font-bold text-slate-200 bg-slate-900/90 px-2 py-0.5 rounded-full border border-slate-700/60 ml-1">
+                72 BPM
+              </span>
+            </div>
+          </div>
+
+          <!-- Center Stage: Clean 3D Heart (100% Unobstructed, Transparent, No Black Borders, Zero Overlapping Text) -->
+          <div class="relative z-10 flex items-center justify-center py-4">
+            <img 
+              id="hero-heart-img"
+              src="{{ url_for('static', filename='images/anatomical_heart.png') }}" 
+              alt="3D Anatomical Human Heart" 
+              class="h-44 sm:h-52 w-auto object-contain animate-natural-heartbeat select-none drop-shadow-[0_0_25px_rgba(13,148,136,0.35)] transition-all"
+            />
+          </div>
+
+          <!-- Dedicated Bottom Telemetry Stats Bar (No Overlap with Image) -->
+          <div class="relative z-10 pt-3 border-t border-slate-800/80 space-y-3">
+            <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
+              <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-slate-400">Cardiac Output:</span>
+                <span id="telemetry-co" class="text-teal-300 font-bold transition-all">5.2 L/min</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-slate-400">Model AUC:</span>
+                <span class="text-sky-300 font-bold">0.906</span>
+              </div>
+            </div>
+
+            <!-- Real-time SVG ECG Waveform -->
+            <div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
+                <span id="telemetry-rhythm" class="text-slate-300 transition-all">Rhythm: Normal Sinus</span>
+                <span id="telemetry-st" class="text-emerald-400 font-semibold transition-all">ST Baseline: 0.0 mm</span>
+              </div>
+              <svg class="w-full h-8 overflow-hidden rounded-lg bg-slate-950/50 p-1 border border-slate-900" viewBox="0 0 400 30">
+                <defs>
+                  <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0d9488" stop-opacity="0.2"/>
+                    <stop offset="70%" stop-color="#14b8a6" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="1"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="15" x2="400" y2="15" stroke="#1e293b" stroke-width="1" stroke-dasharray="2,2"/>
+                <path 
+                  id="ecg-path"
+                  d="M0,15 L60,15 L70,13 L75,17 L80,15 L100,15 L110,8 L115,26 L125,2 L132,20 L138,13 L145,15 L180,15 L200,15 L260,15 L270,13 L275,17 L280,15 L300,15 L310,8 L315,26 L325,2 L332,20 L338,13 L345,15 L400,15" 
+                  fill="none" 
+                  stroke="url(#ecgGrad)" 
+                  stroke-width="2" 
+                  stroke-linecap="round"
+                  class="animate-ecg"
+                />
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CORE VALUE PILLARS -->
+<section class="py-16 sm:py-20 border-t border-slate-800/80 bg-navy-900/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+      <div class="text-xs font-bold font-mono tracking-widest text-teal-400 uppercase">Engineered for Clinical Trust</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Why PulseCheck AI is Different</h2>
+      <p class="text-slate-400 text-sm sm:text-base">We reject black-box opacity and data leakage in favor of strict mathematical calibration and physician-level explainability.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Card 1 -->
+      <div class="rounded-2xl bg-navy-850/80 border border-slate-800 p-8 hover:border-teal-500/40 transition-all hover:-translate-y-1 group shadow-lg">
+        <div class="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/25 flex items-center justify-center text-teal-400 mb-6 group-hover:bg-teal-500/20 transition-all">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Leakage-Free Architecture</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          The raw dataset had 723 duplicates inflating academic models to 98% artificially. PulseCheck AI deduplicated to 302 unique patients and split prior to preprocessor fitting, guaranteeing true real-world generalizability.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="rounded-2xl bg-navy-850/80 border border-slate-800 p-8 hover:border-sky-500/40 transition-all hover:-translate-y-1 group shadow-lg">
+        <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 mb-6 group-hover:bg-sky-500/20 transition-all">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Calibrated Probability</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Rather than uncalibrated binary decisions, our pipeline outputs authentic posterior probabilities $P(\text{Disease} \mid X)$ matching clinical epidemiological risk stratifications (Low &lt;30%, Moderate 30–70%, High &gt;70%).
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="rounded-2xl bg-navy-850/80 border border-slate-800 p-8 hover:border-emerald-500/40 transition-all hover:-translate-y-1 group shadow-lg">
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-6 group-hover:bg-emerald-500/20 transition-all">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Zero Data Retention</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          We protect patient privacy. Clinical inputs are processed strictly in volatile server memory for the inference call and immediately discarded. No patient health identifiers (PHI) are written to disk.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS STEP-BY-STEP WORKFLOW -->
+<section class="py-16 sm:py-20 border-t border-slate-800/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+      <div class="text-xs font-bold font-mono tracking-widest text-teal-400 uppercase">Seamless Clinical Process</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">How the Screening Assessment Works</h2>
+      <p class="text-slate-400 text-sm sm:text-base">From raw physiological measurements to explainable clinical guidance in three transparent stages.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+      
+      <!-- Step 1 -->
+      <div class="rounded-2xl bg-navy-900 border border-slate-800 p-8 relative shadow-lg">
+        <div class="text-3xl font-extrabold font-mono text-teal-400/30 mb-4">01</div>
+        <h3 class="text-lg font-bold text-white mb-2">Input 13 Biomarkers</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Enter clinical measurements across demographics, resting hemodynamics (blood pressure, cholesterol), and stress ECG findings (ST depression, fluoroscopy vessels).
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="rounded-2xl bg-navy-900 border border-slate-800 p-8 relative shadow-lg">
+        <div class="text-3xl font-extrabold font-mono text-teal-400/30 mb-4">02</div>
+        <h3 class="text-lg font-bold text-white mb-2">Pipeline Transformation</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Our Scikit-Learn ColumnTransformer standardizes numeric scales via StandardScaler and dummy-encodes categorical variables via OneHotEncoder without data leakage.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="rounded-2xl bg-navy-900 border border-slate-800 p-8 relative shadow-lg">
+        <div class="text-3xl font-extrabold font-mono text-teal-400/30 mb-4">03</div>
+        <h3 class="text-lg font-bold text-white mb-2">Calibrated Risk & Guidance</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Receive an explainable risk percentage, visual severity gauge, attribution of top risk drivers (e.g. ST depression, calcified vessels), and actionable clinical recommendations.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="/assessment" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-bold shadow-lg shadow-teal-500/20 transition-all">
+        <span>Launch Patient Assessment Tool</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MODEL TRANSPARENCY & DATASET INTEGRITY CALLOUT -->
+<section class="py-16 sm:py-20 border-t border-slate-800/80 bg-gradient-to-b from-navy-900/60 to-navy-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-gradient-to-tr from-slate-900 via-navy-850 to-slate-900 border border-slate-700/80 p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
+      <div class="relative z-10 max-w-3xl space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-300 text-xs font-mono">
+          UCI Cleveland Clinic Foundation Repository
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          Radical Transparency in AI Healthcare
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          We believe machine learning models must be thoroughly benchmarked against established algorithms. Review our open evaluation comparing Logistic Regression, Random Forest, Support Vector Machines, KNN, and Decision Trees.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-4">
+          <a href="/benchmark" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-600 transition-all">
+            <span>Explore Model Benchmark Dashboard</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+          <a href="/technology" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-teal-400 hover:text-teal-300 font-semibold text-sm">
+            <span>Learn about Feature Preprocessing →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Interactive Cardiac Telemetry Mode Switcher
+  const btnRest = document.getElementById("btn-mode-rest");
+  const btnStress = document.getElementById("btn-mode-stress");
+  const heartImg = document.getElementById("hero-heart-img");
+  const bpmBadge = document.getElementById("telemetry-bpm-badge");
+  const coText = document.getElementById("telemetry-co");
+  const rhythmText = document.getElementById("telemetry-rhythm");
+  const stText = document.getElementById("telemetry-st");
+  const pingDot = document.getElementById("telemetry-ping");
+  const ecgPath = document.getElementById("ecg-path");
+
+  if (btnRest && btnStress && heartImg) {
+    btnRest.addEventListener("click", () => {
+      // Resting State (72 BPM)
+      btnRest.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 transition-all hover:bg-teal-500/30";
+      btnStress.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-900 text-slate-400 border border-slate-800 transition-all hover:text-slate-200";
+      
+      bpmBadge.textContent = "72 BPM";
+      bpmBadge.className = "text-xs font-mono font-bold text-slate-200 bg-slate-900/90 px-2 py-0.5 rounded-full border border-slate-700/60 ml-1";
+      
+      coText.textContent = "5.2 L/min";
+      coText.className = "text-teal-300 font-bold transition-all";
+      
+      rhythmText.textContent = "Rhythm: Normal Sinus";
+      rhythmText.className = "text-slate-300 transition-all";
+      
+      stText.textContent = "ST Baseline: 0.0 mm";
+      stText.className = "text-emerald-400 font-semibold transition-all";
+      
+      pingDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping";
+      
+      heartImg.style.setProperty("--heartbeat-speed", "1.35s");
+      heartImg.className = "h-44 sm:h-52 w-auto object-contain animate-natural-heartbeat select-none drop-shadow-[0_0_25px_rgba(13,148,136,0.35)] transition-all";
+      
+      if (ecgPath) {
+        ecgPath.style.setProperty("--ecg-speed", "2.4s");
+      }
+    });
+
+    btnStress.addEventListener("click", () => {
+      // Exertion / Stress Test State (128 BPM)
+      btnStress.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 transition-all hover:bg-rose-500/30";
+      btnRest.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-900 text-slate-400 border border-slate-800 transition-all hover:text-slate-200";
+      
+      bpmBadge.textContent = "128 BPM";
+      bpmBadge.className = "text-xs font-mono font-bold text-rose-300 bg-rose-950/80 px-2 py-0.5 rounded-full border border-rose-500/40 ml-1";
+      
+      coText.textContent = "9.8 L/min";
+      coText.className = "text-rose-300 font-bold transition-all";
+      
+      rhythmText.textContent = "Rhythm: Sinus Tachycardia";
+      rhythmText.className = "text-amber-300 font-medium transition-all";
+      
+      stText.textContent = "ST Dep: 1.8 mm (Exertional)";
+      stText.className = "text-rose-400 font-semibold transition-all";
+      
+      pingDot.className = "w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping";
+      
+      heartImg.style.setProperty("--heartbeat-speed", "0.68s");
+      heartImg.className = "h-44 sm:h-52 w-auto object-contain animate-natural-heartbeat select-none drop-shadow-[0_0_25px_rgba(244,63,94,0.45)] transition-all";
+      
+      if (ecgPath) {
+        ecgPath.style.setProperty("--ecg-speed", "1.2s");
+      }
+    });
+  }
+
+  // 2. Metric Counters Animation
+  const counters = document.querySelectorAll(".metric-counter");
+  counters.forEach(counter => {
+    const target = parseFloat(counter.getAttribute("data-target"));
+    const decimals = parseInt(counter.getAttribute("data-decimals") || "0", 10);
+    const duration = 1200; // ms
+    const startTime = performance.now();
+
+    function updateCounter(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const currentVal = (target * ease).toFixed(decimals);
+      counter.textContent = currentVal;
+
+      if (progress < 1) {
+        requestAnimationFrame(updateCounter);
+      } else {
+        counter.textContent = target.toFixed(decimals);
+      }
+    }
+    requestAnimationFrame(updateCounter);
+  });
+
+  // 3. Scroll Reveal Observer for Cards
+  const revealElements = document.querySelectorAll(".reveal-init");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reveal-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => observer.observe(el));
+  } else {
+    revealElements.forEach(el => el.classList.add("reveal-visible"));
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,555 @@
+{% extends "base.html" %}
+
+{% block title %}Heart Health Assessment · PulseCheck AI{% endblock %}
+
+{% block content %}
+<div class="py-10 lg:py-16">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Assessment Header -->
+    <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-300 text-xs font-mono uppercase tracking-wider">
+        Clinical Diagnostic Stepper
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Heart Health Screening Assessment</h1>
+      <p class="text-slate-400 text-sm sm:text-base">Complete the 13 clinical biomarkers below. You can use a Quick-Fill Persona to immediately test the system with verified clinical profiles.</p>
+    </div>
+
+    <!-- Quick-Fill Clinical Persona Bar -->
+    <div class="mb-10 p-5 rounded-2xl bg-navy-900/90 border border-slate-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+        <span class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider">One-Click Test Personas:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" id="btn-persona-healthy" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 transition-all">
+          ✓ Healthy Adult (Low Risk)
+        </button>
+        <button type="button" id="btn-persona-borderline" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 border border-amber-500/30 text-amber-300 hover:bg-amber-500/25 transition-all">
+          ⚡ Borderline Case (Moderate Risk)
+        </button>
+        <button type="button" id="btn-persona-severe" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 transition-all">
+          ⚠ Severe Cardiac (High Risk)
+        </button>
+      </div>
+    </div>
+
+    <!-- Multi-Step Progress Bar -->
+    <div class="mb-10">
+      <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+        <!-- Step 1 Indicator -->
+        <button type="button" id="step-tab-1" class="step-tab active flex flex-col items-center gap-2 p-2 rounded-xl transition-all">
+          <div class="step-bubble w-9 h-9 rounded-full bg-teal-500 text-white font-bold text-sm flex items-center justify-center ring-4 ring-teal-500/20">1</div>
+          <span class="text-xs font-semibold text-slate-200">Demographics</span>
+        </button>
+        <!-- Step 2 Indicator -->
+        <button type="button" id="step-tab-2" class="step-tab flex flex-col items-center gap-2 p-2 rounded-xl transition-all">
+          <div class="step-bubble w-9 h-9 rounded-full bg-slate-800 text-slate-400 font-bold text-sm flex items-center justify-center">2</div>
+          <span class="text-xs font-semibold text-slate-400">Hemodynamics</span>
+        </button>
+        <!-- Step 3 Indicator -->
+        <button type="button" id="step-tab-3" class="step-tab flex flex-col items-center gap-2 p-2 rounded-xl transition-all">
+          <div class="step-bubble w-9 h-9 rounded-full bg-slate-800 text-slate-400 font-bold text-sm flex items-center justify-center">3</div>
+          <span class="text-xs font-semibold text-slate-400">Stress & ECG</span>
+        </button>
+        <!-- Step 4 Indicator -->
+        <button type="button" id="step-tab-4" class="step-tab flex flex-col items-center gap-2 p-2 rounded-xl transition-all">
+          <div class="step-bubble w-9 h-9 rounded-full bg-slate-800 text-slate-400 font-bold text-sm flex items-center justify-center">4</div>
+          <span class="text-xs font-semibold text-slate-400">Review & Submit</span>
+        </button>
+      </div>
+      <div class="w-full bg-slate-800 h-1.5 rounded-full mt-4 overflow-hidden">
+        <div id="progress-bar-fill" class="bg-teal-500 h-full w-1/4 transition-all duration-300"></div>
+      </div>
+    </div>
+
+    <!-- Assessment Form Card -->
+    <div class="rounded-3xl bg-navy-900/90 border border-slate-800 shadow-2xl p-6 sm:p-10">
+      <form id="assessment-form" novalidate>
+        
+        <!-- STEP 1: DEMOGRAPHICS -->
+        <div id="step-panel-1" class="step-panel space-y-6">
+          <div class="border-b border-slate-800 pb-4">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <span class="text-teal-400 font-mono">01.</span> Patient Demographics
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">Fundamental biological and demographic markers for age-adjusted cardiovascular baseline risk.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Age -->
+            <div class="space-y-2">
+              <label for="age" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Patient Age (Years) <span class="text-rose-400">*</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="age" name="age" min="1" max="120" required placeholder="e.g. 52"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <span class="absolute right-4 top-3 text-xs text-slate-500 font-mono">Years</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Valid clinical range: 18 – 100 years.</p>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-age"></span>
+            </div>
+
+            <!-- Sex -->
+            <div class="space-y-2">
+              <label for="sex" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Biological Sex <span class="text-rose-400">*</span>
+              </label>
+              <select id="sex" name="sex" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <option value="">Select biological sex</option>
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+              </select>
+              <p class="text-[11px] text-slate-400">Accounts for distinct gender-specific CAD baseline epidemiology.</p>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-sex"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: HEMODYNAMICS & LAB PANELS -->
+        <div id="step-panel-2" class="step-panel hidden space-y-6">
+          <div class="border-b border-slate-800 pb-4">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <span class="text-teal-400 font-mono">02.</span> Hemodynamics & Blood Chemistry
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">Resting arterial pressures, lipid concentrations, and glycemic markers on hospital admission.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Resting BP (trestbps) -->
+            <div class="space-y-2">
+              <label for="trestbps" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Resting Blood Pressure <span class="text-rose-400">*</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="trestbps" name="trestbps" min="50" max="300" required placeholder="e.g. 125"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <span class="absolute right-4 top-3 text-xs text-slate-500 font-mono">mm Hg</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Normal: &lt; 120 mm Hg. Stage 1 Hypertension: &ge; 130 mm Hg.</p>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-trestbps"></span>
+            </div>
+
+            <!-- Serum Cholesterol (chol) -->
+            <div class="space-y-2">
+              <label for="chol" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Serum Cholesterol <span class="text-rose-400">*</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="chol" name="chol" min="50" max="700" required placeholder="e.g. 212"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <span class="absolute right-4 top-3 text-xs text-slate-500 font-mono">mg/dL</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Desirable: &lt; 200 mg/dL. High Risk: &ge; 240 mg/dL.</p>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-chol"></span>
+            </div>
+
+            <!-- Fasting Blood Sugar (fbs) -->
+            <div class="space-y-2">
+              <label for="fbs" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Fasting Blood Sugar (&gt;120 mg/dL) <span class="text-rose-400">*</span>
+              </label>
+              <select id="fbs" name="fbs" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <option value="0">Normal Fasting Glucose (&le; 120 mg/dL)</option>
+                <option value="1">Elevated Fasting Glucose (&gt; 120 mg/dL)</option>
+              </select>
+              <p class="text-[11px] text-slate-400">Biomarker cutoff for diabetic cardiovascular risk factors.</p>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-fbs"></span>
+            </div>
+
+            <!-- Maximum Heart Rate (thalach) -->
+            <div class="space-y-2">
+              <label for="thalach" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Maximum Heart Rate Achieved <span class="text-rose-400">*</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="thalach" name="thalach" min="50" max="250" required placeholder="e.g. 168"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <span class="absolute right-4 top-3 text-xs text-slate-500 font-mono">BPM</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Maximum heart rate recorded during peak treadmill stress test.</p>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-thalach"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: STRESS TEST & ELECTROCARDIOGRAM -->
+        <div id="step-panel-3" class="step-panel hidden space-y-6">
+          <div class="border-b border-slate-800 pb-4">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <span class="text-teal-400 font-mono">03.</span> Stress Electrocardiogram & Imaging
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">Exercise electrocardiography, nuclear scintigraphy, and fluoroscopy findings.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Chest Pain Type (cp) -->
+            <div class="sm:col-span-2 space-y-2">
+              <label for="cp" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Chest Pain Symptomatology (cp) <span class="text-rose-400">*</span>
+              </label>
+              <select id="cp" name="cp" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <option value="">Select chest pain classification</option>
+                <option value="0">0 — Asymptomatic (No typical cardiac pain reported)</option>
+                <option value="1">1 — Atypical Angina (Non-classic exertional discomfort)</option>
+                <option value="2">2 — Non-Anginal Pain (Musculoskeletal / gastrointestinal)</option>
+                <option value="3">3 — Typical Angina (Classic exertional substernal pressure)</option>
+              </select>
+              <p class="text-[11px] text-slate-400">Typical angina has highest correlation with angiographically confirmed stenosis.</p>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-cp"></span>
+            </div>
+
+            <!-- Resting ECG (restecg) -->
+            <div class="space-y-2">
+              <label for="restecg" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Resting ECG (restecg) <span class="text-rose-400">*</span>
+              </label>
+              <select id="restecg" name="restecg" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <option value="0">0 — Normal baseline ECG</option>
+                <option value="1">1 — ST-T Wave Abnormality (T-wave inversion / &gt;0.05 mV)</option>
+                <option value="2">2 — Left Ventricular Hypertrophy (Estes' criteria)</option>
+              </select>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-restecg"></span>
+            </div>
+
+            <!-- Exercise-Induced Angina (exang) -->
+            <div class="space-y-2">
+              <label for="exang" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Exercise-Induced Angina (exang) <span class="text-rose-400">*</span>
+              </label>
+              <select id="exang" name="exang" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <option value="0">0 — No (Absence of exertional angina)</option>
+                <option value="1">1 — Yes (Provoked by standardized stress)</option>
+              </select>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-exang"></span>
+            </div>
+
+            <!-- ST Depression Oldpeak -->
+            <div class="space-y-2">
+              <label for="oldpeak" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                ST Depression (oldpeak) <span class="text-rose-400">*</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="oldpeak" name="oldpeak" min="0" max="10" step="0.1" required placeholder="e.g. 1.0"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <span class="absolute right-4 top-3 text-xs text-slate-500 font-mono">mm</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Depression &ge; 1.5 mm strongly reflects subendocardial ischemia.</p>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-oldpeak"></span>
+            </div>
+
+            <!-- ST Slope (slope) -->
+            <div class="space-y-2">
+              <label for="slope" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Peak Exercise ST Slope (slope) <span class="text-rose-400">*</span>
+              </label>
+              <select id="slope" name="slope" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <option value="2">2 — Upsloping (Normal exercise response)</option>
+                <option value="1">1 — Flat (Borderline ischemic risk)</option>
+                <option value="0">0 — Downsloping (Severe ischemic risk)</option>
+              </select>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-slope"></span>
+            </div>
+
+            <!-- Major Vessels (ca) -->
+            <div class="space-y-2">
+              <label for="ca" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Fluoroscopy Major Vessels (ca) <span class="text-rose-400">*</span>
+              </label>
+              <select id="ca" name="ca" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <option value="0">0 — Clean vessels (0 calcified arteries)</option>
+                <option value="1">1 — One major vessel calcified</option>
+                <option value="2">2 — Two major vessels calcified</option>
+                <option value="3">3 — Three major vessels calcified (High Risk)</option>
+                <option value="4">4 — Atypical / Other code</option>
+              </select>
+              <p class="text-[11px] text-slate-400">Highest predictive odds ratio in the logistic pipeline.</p>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-ca"></span>
+            </div>
+
+            <!-- Thallium Stress Test (thal) -->
+            <div class="space-y-2">
+              <label for="thal" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Thallium Scintigraphy (thal) <span class="text-rose-400">*</span>
+              </label>
+              <select id="thal" name="thal" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 text-sm">
+                <option value="2">2 — Normal Blood Flow Perfusion</option>
+                <option value="1">1 — Fixed Defect (Old infarction scar tissue)</option>
+                <option value="3">3 — Reversible Defect (Active stress ischemia)</option>
+                <option value="0">0 — Unknown / Other Code</option>
+              </select>
+              <span class="error-msg text-xs text-rose-400 hidden" id="error-thal"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: REVIEW BEFORE SUBMIT -->
+        <div id="step-panel-4" class="step-panel hidden space-y-6">
+          <div class="border-b border-slate-800 pb-4">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <span class="text-teal-400 font-mono">04.</span> Review Clinical Parameter Summary
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">Confirm all 13 clinical entries prior to dispatching inference to the Scikit-Learn Pipeline.</p>
+          </div>
+
+          <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-5 space-y-3 font-mono text-xs">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-3 border-b border-slate-800">
+              <div><span class="text-slate-500">AGE:</span> <strong id="rev-age" class="text-teal-300">—</strong></div>
+              <div><span class="text-slate-500">SEX:</span> <strong id="rev-sex" class="text-teal-300">—</strong></div>
+              <div><span class="text-slate-500">BP:</span> <strong id="rev-trestbps" class="text-teal-300">—</strong></div>
+              <div><span class="text-slate-500">CHOL:</span> <strong id="rev-chol" class="text-teal-300">—</strong></div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-3 border-b border-slate-800">
+              <div><span class="text-slate-500">FASTING SUGAR:</span> <strong id="rev-fbs" class="text-teal-300">—</strong></div>
+              <div><span class="text-slate-500">MAX HR:</span> <strong id="rev-thalach" class="text-teal-300">—</strong></div>
+              <div><span class="text-slate-500">CHEST PAIN:</span> <strong id="rev-cp" class="text-teal-300">—</strong></div>
+              <div><span class="text-slate-500">REST ECG:</span> <strong id="rev-restecg" class="text-teal-300">—</strong></div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div><span class="text-slate-500">EXERCISE ANGINA:</span> <strong id="rev-exang" class="text-teal-300">—</strong></div>
+              <div><span class="text-slate-500">ST DEPRESSION:</span> <strong id="rev-oldpeak" class="text-teal-300">—</strong></div>
+              <div><span class="text-slate-500">ST SLOPE:</span> <strong id="rev-slope" class="text-teal-300">—</strong></div>
+              <div><span class="text-slate-500">VESSELS (CA):</span> <strong id="rev-ca" class="text-teal-300">—</strong></div>
+            </div>
+            <div class="pt-2 text-slate-400">
+              <span class="text-slate-500">THALLIUM SCINTIGRAPHY:</span> <strong id="rev-thal" class="text-teal-300">—</strong>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-200 text-xs">
+            <strong>Ready for inference:</strong> Submitting will transmit these 13 features to <code>/api/predict</code>. The response will calculate risk probability, risk category, and key clinical risk drivers.
+          </div>
+        </div>
+
+        <!-- Stepper Navigation Buttons -->
+        <div class="pt-8 border-t border-slate-800 flex items-center justify-between gap-4">
+          <button type="button" id="btn-prev-step" class="hidden px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition-all">
+            ← Back
+          </button>
+          
+          <button type="button" id="btn-next-step" class="ml-auto px-7 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-white text-sm font-bold shadow-lg shadow-teal-500/20 transition-all">
+            Continue →
+          </button>
+
+          <button type="submit" id="btn-calculate" class="hidden ml-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-teal-500 via-teal-600 to-clinical-blue hover:scale-[1.02] text-white text-sm font-extrabold shadow-xl shadow-teal-500/30 transition-all flex items-center gap-2">
+            <span>Calculate Screening Result</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  let currentStep = 1;
+  const totalSteps = 4;
+  const form = document.getElementById("assessment-form");
+  const btnPrev = document.getElementById("btn-prev-step");
+  const btnNext = document.getElementById("btn-next-step");
+  const btnSubmit = document.getElementById("btn-calculate");
+  const progressFill = document.getElementById("progress-bar-fill");
+
+  // Persona quick-fills
+  document.getElementById("btn-persona-healthy").addEventListener("click", () => {
+    fillForm({
+      age: 26, sex: "0", trestbps: 116, chol: 172, fbs: "0", thalach: 176,
+      cp: "0", restecg: "0", exang: "0", oldpeak: 0.0, slope: "2", ca: "0", thal: "2"
+    });
+    goToStep(4);
+  });
+
+  document.getElementById("btn-persona-borderline").addEventListener("click", () => {
+    fillForm({
+      age: 54, sex: "1", trestbps: 136, chol: 238, fbs: "0", thalach: 142,
+      cp: "1", restecg: "1", exang: "0", oldpeak: 1.2, slope: "1", ca: "1", thal: "2"
+    });
+    goToStep(4);
+  });
+
+  document.getElementById("btn-persona-severe").addEventListener("click", () => {
+    fillForm({
+      age: 67, sex: "1", trestbps: 160, chol: 286, fbs: "1", thalach: 108,
+      cp: "3", restecg: "1", exang: "1", oldpeak: 2.8, slope: "0", ca: "3", thal: "3"
+    });
+    goToStep(4);
+  });
+
+  function fillForm(data) {
+    for (const [key, val] of Object.entries(data)) {
+      const el = form.elements[key];
+      if (el) el.value = val;
+    }
+  }
+
+  // Stepper Transitions
+  function goToStep(step) {
+    // Validate current step before advancing
+    if (step > currentStep && !validateStep(currentStep)) {
+      return;
+    }
+
+    currentStep = step;
+
+    // Show/hide step panels
+    for (let i = 1; i <= totalSteps; i++) {
+      const panel = document.getElementById(`step-panel-${i}`);
+      const tab = document.getElementById(`step-tab-${i}`);
+      const bubble = tab ? tab.querySelector(".step-bubble") : null;
+
+      if (i === currentStep) {
+        panel.classList.remove("hidden");
+        panel.classList.remove("step-panel-enter");
+        void panel.offsetWidth; // trigger reflow for smooth animation
+        panel.classList.add("step-panel-enter");
+        if (bubble) {
+          bubble.className = "step-bubble w-9 h-9 rounded-full bg-teal-500 text-white font-bold text-sm flex items-center justify-center ring-4 ring-teal-500/20";
+        }
+      } else if (i < currentStep) {
+        panel.classList.add("hidden");
+        if (bubble) {
+          bubble.className = "step-bubble w-9 h-9 rounded-full bg-emerald-500 text-white font-bold text-sm flex items-center justify-center";
+        }
+      } else {
+        panel.classList.add("hidden");
+        if (bubble) {
+          bubble.className = "step-bubble w-9 h-9 rounded-full bg-slate-800 text-slate-400 font-bold text-sm flex items-center justify-center";
+        }
+      }
+    }
+
+    // Button states
+    if (currentStep === 1) {
+      btnPrev.classList.add("hidden");
+      btnNext.classList.remove("hidden");
+      btnSubmit.classList.add("hidden");
+    } else if (currentStep === totalSteps) {
+      populateReviewTable();
+      btnPrev.classList.remove("hidden");
+      btnNext.classList.add("hidden");
+      btnSubmit.classList.remove("hidden");
+    } else {
+      btnPrev.classList.remove("hidden");
+      btnNext.classList.remove("hidden");
+      btnSubmit.classList.add("hidden");
+    }
+
+    // Progress bar fill
+    progressFill.style.width = `${(currentStep / totalSteps) * 100}%`;
+  }
+
+  btnNext.addEventListener("click", () => goToStep(currentStep + 1));
+  btnPrev.addEventListener("click", () => goToStep(currentStep - 1));
+
+  // Step Tab Click Handlers
+  for (let i = 1; i <= totalSteps; i++) {
+    const tab = document.getElementById(`step-tab-${i}`);
+    if (tab) {
+      tab.addEventListener("click", () => {
+        if (i < currentStep || validateStep(currentStep)) {
+          goToStep(i);
+        }
+      });
+    }
+  }
+
+  // Client-Side Step Validation
+  function validateStep(step) {
+    let valid = true;
+    const panel = document.getElementById(`step-panel-${step}`);
+    if (!panel) return true;
+
+    const inputs = panel.querySelectorAll("input, select");
+    inputs.forEach(input => {
+      const errSpan = document.getElementById(`error-${input.name}`);
+      if (!input.checkValidity() || input.value === "") {
+        valid = false;
+        input.classList.add("border-rose-500");
+        if (errSpan) {
+          errSpan.textContent = "Please enter a valid clinical value.";
+          errSpan.classList.remove("hidden");
+        }
+      } else {
+        input.classList.remove("border-rose-500");
+        if (errSpan) errSpan.classList.add("hidden");
+      }
+    });
+
+    return valid;
+  }
+
+  // Populate Review Table
+  function populateReviewTable() {
+    const fd = new FormData(form);
+    const cpMap = { "0": "Asymptomatic", "1": "Atypical Angina", "2": "Non-Anginal", "3": "Typical Angina" };
+    const thalMap = { "1": "Fixed Defect", "2": "Normal Perfusion", "3": "Reversible Defect", "0": "Unknown" };
+    const restecgMap = { "0": "Normal", "1": "ST-T Abnormality", "2": "Left Ventricular Hypertrophy" };
+    const slopeMap = { "0": "Downsloping", "1": "Flat", "2": "Upsloping" };
+
+    document.getElementById("rev-age").textContent = fd.get("age") || "—";
+    document.getElementById("rev-sex").textContent = fd.get("sex") === "1" ? "Male" : "Female";
+    document.getElementById("rev-trestbps").textContent = (fd.get("trestbps") || "—") + " mm Hg";
+    document.getElementById("rev-chol").textContent = (fd.get("chol") || "—") + " mg/dL";
+    document.getElementById("rev-fbs").textContent = fd.get("fbs") === "1" ? "> 120 mg/dL" : "Normal";
+    document.getElementById("rev-thalach").textContent = (fd.get("thalach") || "—") + " BPM";
+    document.getElementById("rev-cp").textContent = cpMap[fd.get("cp")] || "—";
+    document.getElementById("rev-restecg").textContent = restecgMap[fd.get("restecg")] || "—";
+    document.getElementById("rev-exang").textContent = fd.get("exang") === "1" ? "Yes" : "No";
+    document.getElementById("rev-oldpeak").textContent = (fd.get("oldpeak") || "0.0") + " mm";
+    document.getElementById("rev-slope").textContent = slopeMap[fd.get("slope")] || "—";
+    document.getElementById("rev-ca").textContent = (fd.get("ca") || "0") + " vessels";
+    document.getElementById("rev-thal").textContent = thalMap[fd.get("thal")] || "—";
+  }
+
+  // Form Submission via Fetch API
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    btnSubmit.disabled = true;
+    btnSubmit.innerHTML = `
+      <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+      Evaluating 13 Parameters…
+    `;
+
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+
+    try {
+      const res = await fetch("/api/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        throw new Error(data.errors ? Object.values(data.errors)[0] : "Assessment failed.");
+      }
+
+      // Store results in sessionStorage and transition to /results
+      sessionStorage.setItem("pulsecheck_last_result", JSON.stringify(data));
+      window.location.href = "/results";
+
+    } catch (err) {
+      alert("Validation Error: " + err.message);
+      btnSubmit.disabled = false;
+      btnSubmit.innerHTML = `<span>Calculate Screening Result</span> →`;
+    }
+  });
+
+});
+</script>
+{% endblock %}

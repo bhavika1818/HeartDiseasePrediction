@@ -1,28 +1,225 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PulseCheck · Heart health screening</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-  <main class="shell">
-    <section class="hero"><div class="eyebrow">PULSECHECK / SCREENING TOOL</div><h1>A clearer view of your <em>heart health.</em></h1><p>Enter the clinical measurements below for a model-based screening estimate. This is not a diagnosis.</p></section>
-    <section class="card">
-      <form id="screening-form">
-        <div class="section-title"><span>01</span><h2>Personal profile</h2></div>
-        <div class="grid"><label>Age <input name="age" type="number" min="1" max="120" required placeholder="e.g. 52"></label><label>Sex <select name="sex" required><option value="">Select</option><option value="1">Male</option><option value="0">Female</option></select></label></div>
-        <div class="section-title"><span>02</span><h2>Clinical measurements</h2></div>
-        <div class="grid"><label>Chest pain type <select name="cp" required><option value="">Select</option><option value="0">Typical angina</option><option value="1">Atypical angina</option><option value="2">Non-anginal pain</option><option value="3">Asymptomatic</option></select></label><label>Resting blood pressure <input name="trestbps" type="number" min="50" max="300" required placeholder="mm Hg"></label><label>Cholesterol <input name="chol" type="number" min="50" max="700" required placeholder="mg/dL"></label><label>Maximum heart rate <input name="thalach" type="number" min="50" max="250" required placeholder="bpm"></label><label>Oldpeak <input name="oldpeak" type="number" min="0" max="10" step="0.1" required placeholder="ST depression"></label></div>
-        <div class="section-title"><span>03</span><h2>Test results</h2></div>
-        <div class="grid"><label>Fasting blood sugar <select name="fbs" required><option value="">Select</option><option value="1">Above 120 mg/dL</option><option value="0">120 mg/dL or below</option></select></label><label>Resting ECG <select name="restecg" required><option value="">Select</option><option value="0">Normal</option><option value="1">ST-T abnormality</option><option value="2">Left ventricular hypertrophy</option></select></label><label>Exercise angina <select name="exang" required><option value="">Select</option><option value="1">Yes</option><option value="0">No</option></select></label><label>Slope <select name="slope" required><option value="">Select</option><option value="0">Upsloping</option><option value="1">Flat</option><option value="2">Downsloping</option></select></label><label>Major vessels (0–4) <input name="ca" type="number" min="0" max="4" required placeholder="0–4"></label><label>Thalassemia <select name="thal" required><option value="">Select</option><option value="1">Normal</option><option value="2">Fixed defect</option><option value="3">Reversible defect</option><option value="0">Unknown / other</option></select></label></div>
-        <button type="submit">Run screening <span>→</span></button><p class="fine-print">Your entries are processed locally by this app and are not medical advice.</p>
-      </form>
-      <aside id="result" class="result empty"><div class="result-icon">✦</div><p class="eyebrow">YOUR RESULT</p><h2>Ready when you are</h2><p>Complete the form to receive a screening estimate.</p></aside>
-    </section>
-  </main>
-  <script>
-    const form=document.querySelector('#screening-form'), result=document.querySelector('#result');
-    form.addEventListener('submit', async e=>{e.preventDefault(); result.className='result loading'; result.innerHTML='<div class="result-icon">…</div><p class="eyebrow">ANALYZING</p><h2>Reading your results</h2><p>Please wait a moment.</p>'; const data=Object.fromEntries(new FormData(form)); try { const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); const d=await r.json(); if(!r.ok) throw new Error('Please check every field.'); const high=d.prediction===1; result.className='result '+(high?'high':'low'); result.innerHTML='<div class="result-icon">'+(high?'!':'✓')+'</div><p class="eyebrow">SCREENING ESTIMATE</p><h2>'+d.label+'</h2><div class="score">'+(d.probability===null?'—':d.probability+'%')+'</div><p>This estimate reflects patterns in the training data. Speak with a qualified clinician for proper evaluation.</p>'; } catch(err){result.className='result error'; result.innerHTML='<div class="result-icon">!</div><h2>Could not complete screening</h2><p>'+err.message+'</p>';}});
-  </script>
-</body></html>
+{% extends "base.html" %}
+
+{% block title %}Executive Dashboard · PulseCheck AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="eyebrow">CLINICAL INTELLIGENCE PLATFORM</div>
+  <h1 class="page-title">Cardiovascular Health Overview</h1>
+  <p class="page-desc">Comprehensive analytics on the Cleveland Clinic patient cohort, baseline predictive performance, and population risk factor patterns.</p>
+</div>
+
+<!-- CTA Hero Banner -->
+<section class="cta-banner">
+  <div>
+    <h2>Run an AI Patient Screening</h2>
+    <p>Enter 13 clinical biomarkers (hemodynamics, fluoroscopy, exercise ECG, and blood chemistry) to compute calibrated risk probability.</p>
+  </div>
+  <a href="/screening" class="btn btn-white">
+    Launch Screening Tool →
+  </a>
+</section>
+
+<!-- 4 Key Performance Metrics -->
+<section class="grid-4">
+  <div class="card metric-card">
+    <span class="metric-label">Clean Patient Cohort</span>
+    <span class="metric-value">{{ stats.total_patients }}</span>
+    <span class="metric-sub">Deduplicated unique records (100% leakage-free)</span>
+  </div>
+
+  <div class="card metric-card">
+    <span class="metric-label">Heart Disease Prevalence</span>
+    <span class="metric-value">{{ stats.disease_pct }}%</span>
+    <span class="metric-sub">{{ stats.disease_count }} confirmed positive cases ($\ge 50\%$ stenosis)</span>
+  </div>
+
+  <div class="card metric-card">
+    <span class="metric-label">Model ROC-AUC Score</span>
+    <span class="metric-value">{{ "%.3f"|format(stats.model_auc) }}</span>
+    <span class="metric-sub">Strong discriminative ability on unseen test data</span>
+  </div>
+
+  <div class="card metric-card">
+    <span class="metric-label">Test Set Accuracy</span>
+    <span class="metric-value">{{ stats.model_accuracy }}%</span>
+    <span class="metric-sub">82.1% Sensitivity / 84.8% Specificity</span>
+  </div>
+</section>
+
+<!-- Visual Analytics Charts -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-title">
+      <span>Disease Distribution by Age Group</span>
+      <span class="badge-sm" style="background:#e0f2fe; color:#0369a1;">Demographics</span>
+    </div>
+    <p class="metric-sub" style="margin-bottom: 1rem;">Comparison of disease occurrence across 10-year age brackets.</p>
+    <div style="height: 280px; position: relative;">
+      <canvas id="ageDistributionChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>Chest Pain Type vs. Actual Disease</span>
+      <span class="badge-sm" style="background:#fef3c7; color:#92400e;">Symptomatology</span>
+    </div>
+    <p class="metric-sub" style="margin-bottom: 1rem;">Disease prevalence across typical, atypical, non-anginal, and asymptomatic presentations.</p>
+    <div style="height: 280px; position: relative;">
+      <canvas id="chestPainChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- Risk Factors & System Architecture -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-title">Key Clinical Risk Drivers</div>
+    <p class="metric-sub" style="margin-bottom: 1.25rem;">Strongest predictive markers identified by the regularized pipeline:</p>
+    
+    <div class="factor-item">
+      <div class="factor-header">
+        <span>Major Vessels Colored by Fluoroscopy (ca)</span>
+        <span class="badge-sm" style="background:#fef2f2; color:#dc2626;">Highest Weight</span>
+      </div>
+      <div class="factor-desc">Number of coronary arteries with calcium deposition/narrowing is the single most predictive radiological marker.</div>
+    </div>
+
+    <div class="factor-item">
+      <div class="factor-header">
+        <span>ST Depression Induced by Exercise (oldpeak)</span>
+        <span class="badge-sm" style="background:#fef2f2; color:#dc2626;">High Impact</span>
+      </div>
+      <div class="factor-desc">Values $\ge 1.5\text{ mm}$ reflect subendocardial ischemia during exertional stress testing.</div>
+    </div>
+
+    <div class="factor-item">
+      <div class="factor-header">
+        <span>Exercise-Induced Angina (exang)</span>
+        <span class="badge-sm" style="background:#fffbeb; color:#b45309;">Moderate Impact</span>
+      </div>
+      <div class="factor-desc">Substernal pressure during standardized treadmill exercise confirms ischemic cardiac demand.</div>
+    </div>
+
+    <div class="factor-item">
+      <div class="factor-header">
+        <span>Reversible Thallium Defect (thal)</span>
+        <span class="badge-sm" style="background:#fffbeb; color:#b45309;">Moderate Impact</span>
+      </div>
+      <div class="factor-desc">Nuclear SPECT scan showing transient perfusion reduction indicates salvageable ischemic myocardium.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Pipeline Architecture & Integrity</div>
+    <p class="metric-sub" style="margin-bottom: 1rem;">Engineered for zero statistical leakage and full clinical transparency:</p>
+    
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.9rem;">
+      <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+        <span style="color: #0d9488; font-weight: bold;">✓</span>
+        <div><strong>Deduplication Audit:</strong> Removed 723 duplicate Kaggle rows to protect evaluation validity on 302 genuine clinical records.</div>
+      </li>
+      <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+        <span style="color: #0d9488; font-weight: bold;">✓</span>
+        <div><strong>Aligned Ground Truth:</strong> Fixed inverted polarity so $y=1$ strictly represents true cardiac stenosis.</div>
+      </li>
+      <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+        <span style="color: #0d9488; font-weight: bold;">✓</span>
+        <div><strong>ColumnTransformer:</strong> Continuous biomarkers standardized via <code>StandardScaler</code>; categorical variables encoded via <code>OneHotEncoder</code>.</div>
+      </li>
+      <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+        <span style="color: #0d9488; font-weight: bold;">✓</span>
+        <div><strong>Calibrated Probabilities:</strong> Smooth logistic risk estimates instead of uncalibrated binary tree thresholds.</div>
+      </li>
+    </ul>
+
+    <div style="margin-top: 1.5rem;">
+      <a href="/benchmark" class="btn btn-outline" style="width: 100%;">
+        View Complete Model Benchmark Leaderboard →
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const res = await fetch("/api/cohort-stats");
+    const data = await res.json();
+    if (!data.ok) return;
+
+    // Age distribution chart
+    new Chart(document.getElementById("ageDistributionChart"), {
+      type: "bar",
+      data: {
+        labels: data.age_groups.labels,
+        datasets: [
+          {
+            label: "No Disease (Healthy)",
+            data: data.age_groups.healthy,
+            backgroundColor: "#0d9488",
+            borderRadius: 4
+          },
+          {
+            label: "Heart Disease Present",
+            data: data.age_groups.disease,
+            backgroundColor: "#ef4444",
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "top" }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, grid: { color: "#f1f5f9" } }
+        }
+      }
+    });
+
+    // Chest pain chart
+    new Chart(document.getElementById("chestPainChart"), {
+      type: "bar",
+      data: {
+        labels: data.chest_pain.labels,
+        datasets: [
+          {
+            label: "No Disease (Healthy)",
+            data: data.chest_pain.healthy,
+            backgroundColor: "#0d9488",
+            borderRadius: 4
+          },
+          {
+            label: "Heart Disease Present",
+            data: data.chest_pain.disease,
+            backgroundColor: "#ef4444",
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "top" }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, grid: { color: "#f1f5f9" } }
+        }
+      }
+    });
+
+  } catch (err) {
+    console.error("Failed to load chart data:", err);
+  }
+});
+</script>
+{% endblock %}

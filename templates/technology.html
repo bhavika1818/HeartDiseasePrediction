@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}AI Technology & Pipeline Architecture · PulseCheck AI{% endblock %}
+
+{% block content %}
+<div class="py-12 lg:py-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    
+    <!-- Page Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-300 text-xs font-mono uppercase tracking-wider">
+        Machine Learning System Architecture
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">The AI Diagnostic Pipeline</h1>
+      <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+        A deep dive into our leakage-free Scikit-Learn pipeline, preprocessing mathematics, and calibrated probabilistic inference.
+      </p>
+    </div>
+
+    <!-- PIPELINE ARCHITECTURE FLOWCHART -->
+    <div class="rounded-3xl bg-navy-900/90 border border-slate-800 p-8 sm:p-12 shadow-2xl space-y-8">
+      <div class="border-b border-slate-800 pb-4">
+        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-mono text-sm">1</span>
+          End-to-End Inference Workflow
+        </h2>
+        <p class="text-slate-400 text-sm mt-1">How 13 raw patient inputs are transformed into an explainable clinical risk score in real time.</p>
+      </div>
+
+      <!-- Pipeline Diagram Step Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
+        
+        <!-- Step 1 -->
+        <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <div class="text-xs font-mono font-bold text-teal-400 uppercase">Input Layer</div>
+          <h3 class="text-base font-bold text-white">13 Clinical Features</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Patient enters age, resting BP, cholesterol, fluoroscopy vessels, ST depression, and ECG parameters.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="p-5 rounded-2xl bg-slate-950/80 border border-teal-500/40 space-y-2">
+          <div class="text-xs font-mono font-bold text-sky-400 uppercase">ColumnTransformer</div>
+          <h3 class="text-base font-bold text-white">Feature Preprocessing</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            <code>StandardScaler</code> centers continuous biomarkers ($\mu=0, \sigma=1$). <code>OneHotEncoder</code> dummy-encodes categories.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="p-5 rounded-2xl bg-slate-950/80 border border-indigo-500/40 space-y-2">
+          <div class="text-xs font-mono font-bold text-indigo-400 uppercase">Classifier</div>
+          <h3 class="text-base font-bold text-white">Logistic Regression</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Evaluates linear log-odds $z = \beta_0 + \sum \beta_i x_i$ and applies Sigmoid $\sigma(z)$ for calibrated probabilities.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="p-5 rounded-2xl bg-slate-950/80 border border-emerald-500/40 space-y-2">
+          <div class="text-xs font-mono font-bold text-emerald-400 uppercase">Output Layer</div>
+          <h3 class="text-base font-bold text-white">Explainable Guidance</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Returns risk percentage, risk category (Low, Mod, High), top risk drivers, and tailored clinical guidance.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PREPROCESSING MATHEMATICS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- StandardScaler Card -->
+      <div class="rounded-3xl bg-navy-900/90 border border-slate-800 p-8 space-y-4">
+        <div class="flex items-center gap-2.5 text-teal-400 text-xs font-mono font-bold uppercase">
+          <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+          <span>Continuous Feature Scaling</span>
+        </div>
+        <h3 class="text-xl font-bold text-white">StandardScaler</h3>
+        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+          Features like Cholesterol ($150\text{–}400\text{ mg/dL}$) have vastly different physical scales than ST Depression ($0\text{–}6\text{ mm}$). <code>StandardScaler</code> transforms each feature to unit variance:
+        </p>
+        <div class="p-4 rounded-xl bg-slate-950 font-mono text-xs text-teal-300 text-center border border-slate-800">
+          z = (x - μ_train) / σ_train
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">
+          <strong>Leakage Prevention:</strong> The parameters $\mu_{\text{train}}$ and $\sigma_{\text{train}}$ are learned strictly from the 241 training patients and reused on unseen inference patients.
+        </p>
+      </div>
+
+      <!-- OneHotEncoder Card -->
+      <div class="rounded-3xl bg-navy-900/90 border border-slate-800 p-8 space-y-4">
+        <div class="flex items-center gap-2.5 text-sky-400 text-xs font-mono font-bold uppercase">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span>Categorical Encoding</span>
+        </div>
+        <h3 class="text-xl font-bold text-white">OneHotEncoder</h3>
+        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+          Categorical features like Chest Pain (values 0, 1, 2, 3) must never be treated as ordinal numbers ($0 < 1 < 2 < 3$). <code>OneHotEncoder</code> expands categories into independent binary indicators:
+        </p>
+        <div class="p-4 rounded-xl bg-slate-950 font-mono text-xs text-sky-300 text-center border border-slate-800">
+          cp ∈ {0, 1, 2, 3} ⟹ [cp_0, cp_1, cp_2, cp_3]
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">
+          <strong>Handling Unknowns:</strong> Configured with <code>handle_unknown='ignore'</code> to prevent production pipeline crashes if an unseen categorical code is supplied.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- WHY LOGISTIC REGRESSION WON OVER DECISION TREES -->
+    <div class="rounded-3xl bg-navy-900/90 border border-slate-800 p-8 sm:p-12 space-y-6">
+      <div class="border-b border-slate-800 pb-4">
+        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-mono text-sm">2</span>
+          Model Selection & The Overfitting Discovery
+        </h2>
+        <p class="text-slate-400 text-sm mt-1">How eliminating duplicate records uncovered the truth about decision tree fragility.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4 text-slate-300 text-xs sm:text-sm leading-relaxed">
+          <p>
+            In the original student notebook, an unpruned Decision Tree reported <strong>98.54% test accuracy</strong>. However, that was an artifact of severe <strong>Data Leakage</strong>: 723 rows in Kaggle's 1,025-row dataset were exact duplicates of the other 302 patients. The decision tree simply memorized duplicate patient records.
+          </p>
+          <p>
+            When we removed duplicate rows and evaluated models on genuinely unseen patients:
+          </p>
+          <ul class="space-y-2 text-xs">
+            <li class="flex items-start gap-2">
+              <span class="text-rose-400 font-bold">✗</span>
+              <span><strong>Decision Tree dropped to 67.2%</strong> (massive overfitting exposed).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-teal-400 font-bold">✓</span>
+              <span><strong>Logistic Regression achieved 83.6% Accuracy & 0.906 ROC-AUC</strong>, proving robust clinical generalization.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 font-mono text-xs">
+          <div class="text-slate-400 font-bold uppercase tracking-wider pb-2 border-b border-slate-800">Model Comparison on Deduplicated Cohort</div>
+          <div class="flex justify-between py-1 border-b border-slate-900">
+            <span class="text-slate-400">Logistic Regression (Deployed):</span>
+            <strong class="text-teal-400">0.9058 ROC-AUC</strong>
+          </div>
+          <div class="flex justify-between py-1 border-b border-slate-900">
+            <span class="text-slate-400">Random Forest:</span>
+            <strong class="text-slate-300">0.8874 ROC-AUC</strong>
+          </div>
+          <div class="flex justify-between py-1 border-b border-slate-900">
+            <span class="text-slate-400">Support Vector Machine (Calibrated):</span>
+            <strong class="text-slate-300">0.8885 ROC-AUC</strong>
+          </div>
+          <div class="flex justify-between py-1 border-b border-slate-900">
+            <span class="text-slate-400">K-Nearest Neighbors:</span>
+            <strong class="text-slate-300">0.8680 ROC-AUC</strong>
+          </div>
+          <div class="flex justify-between py-1">
+            <span class="text-slate-400">Decision Tree (Overfitted):</span>
+            <strong class="text-rose-400">0.6699 ROC-AUC</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA BANNER -->
+    <div class="text-center py-6">
+      <a href="/benchmark" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-bold text-sm shadow-xl shadow-teal-500/20 transition-all">
+        <span>View Full Multi-Model Benchmark Leaderboard</span> →
+      </a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

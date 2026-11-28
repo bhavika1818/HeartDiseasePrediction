@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}About & Clinical Governance · PulseCheck AI{% endblock %}
+
+{% block content %}
+<div class="py-12 lg:py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    
+    <!-- Page Header -->
+    <div class="text-center max-w-2xl mx-auto space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-300 text-xs font-mono uppercase tracking-wider">
+        Clinical Governance & Trust
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">About PulseCheck AI</h1>
+      <p class="text-slate-400 text-base leading-relaxed">
+        Our clinical mission, dataset provenance, mathematical validation boundaries, and patient privacy commitments.
+      </p>
+    </div>
+
+    <!-- MISSION STATEMENT CARD -->
+    <div class="rounded-3xl bg-navy-900/90 border border-slate-800 p-8 sm:p-10 space-y-4 shadow-xl">
+      <h2 class="text-2xl font-bold text-white">Our Healthcare Mission</h2>
+      <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p>
+          Cardiovascular disease remains the leading cause of global mortality. While early identification of coronary artery disease dramatically improves clinical outcomes, access to comprehensive specialist evaluation can be delayed by resource constraints.
+        </p>
+        <p>
+          <strong>PulseCheck AI</strong> was created to demonstrate how explainable, leakage-free machine learning algorithms can serve as transparent decision-support tools for clinicians and patients. By evaluating multimodal biomarkers—combining resting hemodynamics, stress electrocardiography, and nuclear scintigraphy—the platform computes calibrated, interpretable cardiovascular screening estimates.
+        </p>
+      </div>
+    </div>
+
+    <!-- DATASET PROVENANCE -->
+    <div id="provenance" class="rounded-3xl bg-navy-900/90 border border-slate-800 p-8 sm:p-10 space-y-4 shadow-xl">
+      <div class="flex items-center gap-2.5 text-teal-400 text-xs font-mono font-bold uppercase">
+        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+        <span>Scientific Ground Truth</span>
+      </div>
+      <h2 class="text-2xl font-bold text-white">Dataset Provenance</h2>
+      <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p>
+          The underlying predictive model is trained on the classic <strong>Heart Disease Cleveland Clinic Foundation Database</strong>, originally compiled by Dr. Robert Detrano, M.D., Ph.D., and hosted by the University of California, Irvine (UCI) Machine Learning Repository.
+        </p>
+        <p>
+          <strong>Clinical Criterion for CAD Diagnosis:</strong> In coronary catheterization, disease presence ($y=1$) is defined as $\ge 50\%$ diameter narrowing in at least one major epicardial coronary artery.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+            <span class="text-xs font-mono text-slate-500 uppercase block mb-1">Deduplicated Cohort</span>
+            <strong class="text-lg text-white font-mono">302 Unique Patients</strong>
+            <p class="text-xs text-slate-400 mt-1">723 redundant duplicate rows removed to protect evaluation validity.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+            <span class="text-xs font-mono text-slate-500 uppercase block mb-1">Prevalence Ratio</span>
+            <strong class="text-lg text-white font-mono">138 Disease / 164 Healthy</strong>
+            <p class="text-xs text-slate-400 mt-1">Balanced 45.7% disease prevalence matching referral clinic demographics.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLINICAL LIMITATIONS -->
+    <div id="limitations" class="rounded-3xl bg-navy-900/90 border border-slate-800 p-8 sm:p-10 space-y-4 shadow-xl">
+      <div class="flex items-center gap-2.5 text-amber-400 text-xs font-mono font-bold uppercase">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span>Validation Boundaries</span>
+      </div>
+      <h2 class="text-2xl font-bold text-white">Model Scope & Clinical Limitations</h2>
+      <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p>
+          Transparent disclosure of model limitations is foundational to medical AI ethics:
+        </p>
+        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+          <li class="flex items-start gap-3">
+            <span class="text-amber-400 font-bold mt-0.5">•</span>
+            <div><strong>Single-Center Retrospective Sample:</strong> The training data reflects patient distributions from a single tertiary cardiology referral center in Cleveland, Ohio. Performance may vary across distinct global demographic cohorts.</div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-amber-400 font-bold mt-0.5">•</span>
+            <div><strong>Sample Size Constraints:</strong> While 302 patients is standard for benchmark classification education, modern clinical risk scores (e.g. Framingham, ASCVD) are derived from cohorts exceeding tens of thousands of individuals.</div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-amber-400 font-bold mt-0.5">•</span>
+            <div><strong>Screening vs. Diagnosis:</strong> PulseCheck AI outputs a probabilistic likelihood estimate ($0\text{–}100\%$). It does not perform differential diagnosis or identify other cardiac conditions such as pericarditis, arrhythmias, or valvular disease.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PRIVACY & PHI COMMITMENT -->
+    <div id="privacy" class="rounded-3xl bg-navy-900/90 border border-slate-800 p-8 sm:p-10 space-y-4 shadow-xl">
+      <div class="flex items-center gap-2.5 text-emerald-400 text-xs font-mono font-bold uppercase">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Data Governance</span>
+      </div>
+      <h2 class="text-2xl font-bold text-white">Privacy & Zero-Retention Architecture</h2>
+      <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p>
+          In healthcare technology, patient confidentiality is non-negotiable. PulseCheck AI is engineered with a strict <strong>Zero Data Retention</strong> policy:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+            <strong class="text-white block mb-1">Volatile Memory Only</strong>
+            <p class="text-slate-400">Biomarkers exist in server RAM only for the millisecond of model evaluation.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+            <strong class="text-white block mb-1">No Database Writes</strong>
+            <p class="text-slate-400">No patient database or cloud telemetry storage is connected to the inference route.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+            <strong class="text-white block mb-1">No Tracking Cookies</strong>
+            <p class="text-slate-400">Zero third-party advertising or commercial tracking cookies are embedded.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
