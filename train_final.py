@@ -104,7 +104,7 @@ def train_and_export():
         steps=[
             ('feat', FunctionTransformer(clinical_feature_engineer)),
             ('prep', preprocessor),
-            ('classifier', LogisticRegression(C=0.2, penalty='l1', solver='liblinear', random_state=42))
+            ('classifier', LogisticRegression(C=0.2, l1_ratio=1.0, solver='liblinear', random_state=42))
         ]
     )
 

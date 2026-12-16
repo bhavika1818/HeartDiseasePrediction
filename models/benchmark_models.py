@@ -110,10 +110,10 @@ def build_clinical_pipelines():
 
     pipelines = {
         "Optimized L1-Logistic Regression": make_pipeline(
-            LogisticRegression(C=0.2, penalty='l1', solver='liblinear', random_state=42)
+            LogisticRegression(C=0.2, l1_ratio=1.0, solver='liblinear', random_state=42)
         ),
         "Tuned L2-Logistic Regression": make_pipeline(
-            LogisticRegression(C=0.15, penalty='l2', solver='liblinear', random_state=42)
+            LogisticRegression(C=0.15, l1_ratio=0.0, solver='liblinear', random_state=42)
         ),
         "Tuned Extra Trees": make_pipeline(
             ExtraTreesClassifier(n_estimators=150, max_depth=5, min_samples_leaf=2, random_state=42)
